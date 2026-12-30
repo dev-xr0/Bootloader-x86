@@ -2,25 +2,8 @@
 [ org 0x0500 ]
 
 main:
-    ; mov ax, 0x0007
-    ; mov bp, 0xFFFF
-    ; mov sp, 0xFFFF
-    ; mov ss, ax
-    ; mov ax, 0x0000
-    ; mov ds, ax
-
-    mov ax, 0x0000
-    mov ds, ax
-    mov es, ax
-    mov ss, ax
-    mov sp, 0x7C00
-    mov bp, 0x7c00
-
-    
 
     call clear_screen_bios
-    
-    
 
     mov si, starting_os_string
     mov bl, 0x07
@@ -31,20 +14,9 @@ main:
     mov bl, 0
     call print_string_status_bios
 
-    ; mov ax, 0x0000
-    ; mov es, ax
-    ; mov bx, 0x2304
-    ; mov ah, 0x02
-    ; mov al, 1
-    ; mov ch, 0
-    ; mov cl, 4
-    ; mov dh, 0
-    ; mov dl, 0x80
-    ; int 0x13
-
     mov bl, 1
     call print_string_status_bios
-    
+
     mov si, define_gdt_string
     mov bl, 0
     call print_string_status_bios
@@ -53,33 +25,33 @@ main:
 
     mov bl, 1
     call print_string_status_bios
-    
+
     mov si, enable_protect_mode_string
     mov bl, 0
     call print_string_status_bios
-    mov bl, 1
-    call print_string_status_bios
+
+    call clear_screen_bios
 
     cli
-    jmp $
 
     mov eax, cr0
     or eax, 1
     mov cr0, eax
-    
-    [ bits 32 ]
+
     jmp 0x08:protect_mode_section
-    
+
 protect_mode_section:
-    ; Importation et lancement du fichier kernel.c
-    ; jmp 0x0000:0x2304
+    [ bits 32 ]
+    call 0x0900
+
+[ bits 16 ]
 
 ; Fonctions :
 
 ; print_string_status_bios
 ; Afficher un caractère via le mode texte du bios
 ;
-; Paramètres:   
+; Paramètres:
 ;   bl = état souhaité: en cours (0) et terminé (1)
 ;   si = adresse du début de la string (état 0 uniquement)
 ;
@@ -140,7 +112,7 @@ print_string_status_bios:
 ;
 
 print_string_bios:
-    mov al, [si] 
+    mov al, [si]
     cmp al, 3
     je .return
     push bx
@@ -255,11 +227,11 @@ clear_screen_bios:
 ;
 new_line_bios:
     mov bh, [page_number]
-    mov ah, 0x0E 
+    mov ah, 0x0E
     mov al, 0x0A
     call int_video_bios
     mov bh, [page_number]
-    mov ah, 0x0E 
+    mov ah, 0x0E
     mov al, 0x0D
     call int_video_bios
     ret
@@ -297,14 +269,14 @@ starting_os_string:
     db "--- Lancement de l'OS ---", 3
 
 move_kernel_code_string:
-    db "Chargement du code du noyau en mémoire", 3
+    db "Chargement du code du noyau en memoire", 3
 define_gdt_string:
     db "Definition de la GDT", 3
 enable_protect_mode_string:
     db "Passage en mode protege", 3
 
 
-; GDT pour un noyau sous 32 bits en fomat "basic flat model" et préparer au pagging. 
+; GDT pour un noyau sous 32 bits en format "basic flat model" et préparer au paging.
 gdt_start:
     dq 0
 gdt_code_kernel:
@@ -312,28 +284,28 @@ gdt_code_kernel:
     dw 0x0000
     db 0x00
     db 0b10011010
-    db 0b11111100
+    db 0b11001111
     db 0x00
 gdt_data_kernel:
     dw 0xFFFF
     dw 0x0000
     db 0x00
     db 0b10010010
-    db 0b11111100
+    db 0b11001111
     db 0x00
 gdt_code_app:
     dw 0xFFFF
     dw 0x0000
     db 0x00
     db 0b11111110
-    db 0b11111100
+    db 0b11001111
     db 0x00
 gdt_data_app:
     dw 0xFFFF
     dw 0x0000
     db 0x00
     db 0b11110110
-    db 0b11111100
+    db 0b11001111
     db 0x00
 gdt_end:
 
