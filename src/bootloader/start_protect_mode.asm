@@ -276,7 +276,7 @@ enable_protect_mode_string:
     db "Passage en mode protege", 3
 
 
-; GDT pour un noyau sous 32 bits en format "basic flat model" et préparer au paging.
+; GDT pour un noyau sous 32 bits en format "basic flat model"
 gdt_start:
     dq 0
 gdt_code_kernel:
