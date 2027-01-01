@@ -20,12 +20,8 @@ rm -fr cross_compiler_c
 mkdir -p tmp cross_compiler_c
 cd tmp
 
-LAST_RELEASE_TAG=$(curl -s https://api.github.com/repos/dev-xr0/Auto-Build-Cross-Compiler-C/releases | jq -r '.[].tag_name' | sed '/i386-elf/!d' | head -n 1)
+curl https://raw.githubusercontent.com/dev-xr0/Auto-Build-Cross-Compiler-C/refs/heads/i386-elf/download_last_release.sh | sh
 
-echo "Version => $LAST_RELEASE_TAG"
-
-curl -L -o cross_compiler_c.tar.gz "https://github.com/dev-xr0/Auto-Build-Cross-Compiler-C/releases/download/${LAST_RELEASE_TAG}/cross_compiler_c_${LAST_RELEASE_TAG}.tar.gz"
-
-tar -xzf cross_compiler_c.tar.gz -C ../cross_compiler_c
+mv cross_compiler_c ..
 
 rm -rf ../tmp
