@@ -1,3 +1,3 @@
 # Bootloader-x86
 
-<img width="798" height="535" alt="image" src="https://github.com/user-attachments/assets/330d99ef-6b23-4e54-8e25-220882623484" />
+<img width="754" height="500" alt="Sans titre" src="https://github.com/user-attachments/assets/ee958443-709d-498c-bd06-adb864b55baf" />
