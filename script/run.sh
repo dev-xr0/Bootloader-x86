@@ -24,4 +24,4 @@ nasm -f bin -o bin/file/start_protect_mode.bin src/bootloader/start_protect_mode
 
 cat bin/file/boot.bin bin/file/start_protect_mode.bin bin/file/kernel.bin > bin/disk.bin
 
-sudo qemu-system-i386 -drive file=bin/disk.bin,format=raw
+sudo qemu-system-i386 -drive file=bin/disk.bin,format=raw -nic none
